@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Bell,
   ExternalLink,
+  GraduationCap,
   Image as ImageIcon,
   LayoutDashboard,
   LogOut,
@@ -20,6 +21,7 @@ const ADMIN_NAV = [
   { label: 'All Notices', to: '/admin/notices', icon: Bell },
   { label: 'Create Notice', to: '/admin/notices/create', icon: PlusCircle },
   { label: 'Media Library', to: '/admin/media', icon: ImageIcon },
+  { label: 'Admission Enquiries', to: '/admin/enquiries', icon: GraduationCap },
 ];
 
 export const AdminLayout: React.FC = () => {

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { ArrowRight, Bell, ExternalLink, Mail, MapPin, Megaphone, Menu, X } from 'lucide-react';
+import { ArrowRight, Bell, ExternalLink, GraduationCap, Mail, MapPin, Menu, X } from 'lucide-react';
+import { AdmissionEnquiryModal } from '../components/public/AdmissionEnquiryModal';
 import { SchoolEmblem } from '../components/common/SchoolEmblem';
 import { SCHOOL_INFO } from '../constants/schoolInfo';
 
@@ -22,40 +23,14 @@ const FOOTER_NAV_ITEMS = [
 
 export const PublicLayout: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-ivory-50 text-slate-800">
-      {/* Top Admission Announcement Banner */}
-      <div
-        role="region"
-        aria-label="Admission Announcement"
-        className="w-full bg-gradient-to-r from-amber-300 via-orange-300 to-amber-300 text-navy-950 border-b border-orange-400/60"
-      >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 min-w-0 text-xs sm:text-sm font-bold tracking-wide text-navy-950">
-            <Megaphone className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-navy-900 shrink-0" aria-hidden="true" />
-            <span>🎓 ADMISSIONS OPEN</span>
-            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-white/90 text-navy-950 border border-navy-900/15 font-extrabold tracking-wider shadow-2xs">
-              2027–2028
-            </span>
-          </div>
-          <Link
-            to="/contact"
-            className="group inline-flex items-center gap-1 px-3 py-1 rounded-full bg-navy-950 hover:bg-navy-900 text-amber-100 hover:text-white text-[11px] sm:text-xs font-semibold shadow-xs transition-colors shrink-0"
-          >
-            <span>Enquire Now</span>
-            <ArrowRight
-              className="h-3 w-3 group-hover:translate-x-0.5 transition-transform"
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
-      </div>
-
       {/* Top Institutional Bar */}
       <div className="bg-ivory-100 text-slate-700 text-xs border-b border-amber-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 min-w-0">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-between gap-2 lg:gap-3">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 min-w-0">
             <span className="inline-flex items-center gap-1.5 text-slate-700 font-medium min-w-0 break-words">
               <MapPin className="h-3.5 w-3.5 text-orange-600 shrink-0" />
               <span>Ramachandrapuram, Ambur – 635808, Tamil Nadu</span>
@@ -68,12 +43,47 @@ export const PublicLayout: React.FC = () => {
               <span>{SCHOOL_INFO.email}</span>
             </a>
           </div>
-          <div className="flex items-center gap-4">
+
+          {/* Center Admission Announcement Pill */}
+          <div className="w-full lg:w-auto flex justify-center lg:mx-auto min-w-0">
+            <div
+              role="region"
+              aria-label="Admission Announcement"
+              className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3 py-1 rounded-full bg-gradient-to-r from-ivory-50 via-amber-50 to-orange-50/90 border border-amber-300/80 shadow-xs text-navy-950 max-w-full"
+            >
+              <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold tracking-wide text-navy-950">
+                <GraduationCap className="h-3.5 w-3.5 text-orange-600 shrink-0" aria-hidden="true" />
+                <span>🎓 ADMISSIONS OPEN</span>
+              </span>
+              <span className="text-amber-400 font-semibold" aria-hidden="true">
+                |
+              </span>
+              <span className="text-[11px] sm:text-xs font-extrabold text-orange-700 tracking-wide">
+                2027–2028
+              </span>
+              <span className="text-amber-400 font-semibold" aria-hidden="true">
+                |
+              </span>
+              <button
+                type="button"
+                onClick={() => setEnquiryModalOpen(true)}
+                className="group inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-semibold shadow-2xs transition-colors shrink-0"
+              >
+                <span>Enquire Now</span>
+                <ArrowRight
+                  className="h-3 w-3 group-hover:translate-x-0.5 transition-transform"
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
+          </div>
+
+          <div className="hidden md:flex items-center justify-end shrink-0">
             <a
               href={SCHOOL_INFO.mapsDirectionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1 text-orange-700 hover:text-orange-800 font-semibold transition-colors"
+              className="inline-flex items-center gap-1 text-orange-700 hover:text-orange-800 font-semibold transition-colors"
             >
               <span>Directions</span>
               <ExternalLink className="h-3 w-3" />
@@ -298,6 +308,11 @@ export const PublicLayout: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      <AdmissionEnquiryModal
+        isOpen={enquiryModalOpen}
+        onClose={() => setEnquiryModalOpen(false)}
+      />
     </div>
   );
 };

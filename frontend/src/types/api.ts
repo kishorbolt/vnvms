@@ -135,3 +135,44 @@ export interface GalleryItem {
   media: MediaAsset;
   created_at: string;
 }
+
+export type AdmissionEnquiryStatus = 'NEW' | 'CONTACTED' | 'FOLLOW_UP' | 'CLOSED';
+
+export interface AdmissionEnquiryCreatePayload {
+  parent_name: string;
+  mobile_number: string;
+  email?: string;
+  student_name: string;
+  seeking_class: string;
+  academic_year?: string;
+  message?: string;
+}
+
+export interface AdmissionEnquiryPublicCreateResponse {
+  id: string;
+  academic_year: string;
+  submitted_at: string;
+  message: string;
+}
+
+export interface AdmissionEnquiryAdmin {
+  id: string;
+  parent_name: string;
+  mobile_number: string;
+  email?: string | null;
+  student_name: string;
+  seeking_class: string;
+  academic_year: string;
+  message?: string | null;
+  status: AdmissionEnquiryStatus;
+  admin_notes?: string | null;
+  contacted_at?: string | null;
+  updated_by_id?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AdmissionEnquiryUpdatePayload {
+  status?: AdmissionEnquiryStatus;
+  admin_notes?: string | null;
+}

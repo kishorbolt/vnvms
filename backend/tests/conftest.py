@@ -17,7 +17,7 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from app.core.config import get_settings
-from app.core.rate_limiter import login_rate_limiter
+from app.core.rate_limiter import admission_enquiry_rate_limiter, login_rate_limiter
 from app.core.security import hash_password
 from app.database.base import Base
 from app.database.session import get_db
@@ -85,6 +85,7 @@ def clean_tables_and_uploads(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setenv("UPLOAD_DIR", str(upload_dir))
     monkeypatch.setenv("ENABLE_EXPIRY_SCHEDULER", "false")
     login_rate_limiter.clear_all()
+    admission_enquiry_rate_limiter.clear_all()
     public_notice_cache.invalidate()
     get_settings.cache_clear()
 

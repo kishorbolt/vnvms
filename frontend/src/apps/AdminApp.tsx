@@ -9,6 +9,7 @@ import { AdminDashboardPage } from '../pages/admin/AdminDashboardPage';
 import { AdminNoticesPage } from '../pages/admin/AdminNoticesPage';
 import { AdminNoticeEditorPage } from '../pages/admin/AdminNoticeEditorPage';
 import { AdminMediaPage } from '../pages/admin/AdminMediaPage';
+import { AdminAdmissionEnquiriesPage } from '../pages/admin/AdminAdmissionEnquiriesPage';
 
 export const AdminApp: React.FC = () => {
   return (
@@ -28,6 +29,7 @@ export const AdminApp: React.FC = () => {
                 <Route path="/admin/notices/create" element={<AdminNoticeEditorPage />} />
                 <Route path="/admin/notices/edit/:id" element={<AdminNoticeEditorPage />} />
                 <Route path="/admin/media" element={<AdminMediaPage />} />
+                <Route path="/admin/enquiries" element={<AdminAdmissionEnquiriesPage />} />
               </Route>
             </Route>
             <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />

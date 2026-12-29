@@ -59,3 +59,4 @@ class SlidingWindowRateLimiter:
 
 
 login_rate_limiter = SlidingWindowRateLimiter()
+admission_enquiry_rate_limiter = SlidingWindowRateLimiter(max_attempts=5, window_seconds=300)
