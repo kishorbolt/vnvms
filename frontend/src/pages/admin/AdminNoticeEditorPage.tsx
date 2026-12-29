@@ -3,13 +3,11 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeft,
-  FileText,
   Image as ImageIcon,
   RefreshCw,
   Save,
   Send,
   Trash2,
-  Upload,
 } from 'lucide-react';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { adminNoticeService } from '../../services/adminNoticeService';
@@ -22,6 +20,9 @@ import {
 } from '../../utils/format';
 
 const VISIBILITY_PRESETS = [1, 3, 7, 15, 30, 60] as const;
+const MAX_FEATURED_IMAGE_BYTES = 5 * 1024 * 1024;
+const ALLOWED_IMAGE_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const ALLOWED_IMAGE_EXTENSIONS = /\.(jpe?g|png|webp)$/i;
 
 export const AdminNoticeEditorPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -46,14 +47,11 @@ export const AdminNoticeEditorPage: React.FC = () => {
   const [isFeatured, setIsFeatured] = useState(false);
 
   const [existingImage, setExistingImage] = useState<MediaAsset | null>(null);
-  const [existingPdf, setExistingPdf] = useState<MediaAsset | null>(null);
   const [removeImage, setRemoveImage] = useState(false);
-  const [removePdf, setRemovePdf] = useState(false);
   const [previewImgError, setPreviewImgError] = useState(false);
 
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
-  const [pdfFile, setPdfFile] = useState<File | null>(null);
 
   const loadInitial = useCallback(async () => {
     setLoading(true);
@@ -88,7 +86,6 @@ export const AdminNoticeEditorPage: React.FC = () => {
         setIsPinned(notice.is_pinned);
         setIsFeatured(notice.is_featured);
         setExistingImage(notice.featured_image || null);
-        setExistingPdf(notice.pdf_attachment || null);
         setPreviewImgError(false);
       }
     } catch (err) {
@@ -112,6 +109,28 @@ export const AdminNoticeEditorPage: React.FC = () => {
     setImagePreviewUrl(objectUrl);
     return () => URL.revokeObjectURL(objectUrl);
   }, [imageFile]);
+
+  const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] || null;
+    e.target.value = '';
+    if (!file) return;
+
+    const validType =
+      ALLOWED_IMAGE_MIME_TYPES.has(file.type.toLowerCase()) ||
+      ALLOWED_IMAGE_EXTENSIONS.test(file.name);
+    if (!validType) {
+      setError('Unsupported image format. Please select a JPG, JPEG, PNG, or WebP image.');
+      return;
+    }
+    if (file.size > MAX_FEATURED_IMAGE_BYTES) {
+      setError('Featured image exceeds the 5 MB limit. Please select a smaller image.');
+      return;
+    }
+
+    setError(null);
+    setImageFile(file);
+    setRemoveImage(false);
+  };
 
   const handleSave = async (targetStatus: NoticeStatus) => {
     setError(null);
@@ -164,9 +183,7 @@ export const AdminNoticeEditorPage: React.FC = () => {
         is_pinned: isPinned,
         is_featured: isFeatured,
         featured_image: imageFile,
-        pdf_attachment: pdfFile,
         remove_featured_image: removeImage,
-        remove_pdf_attachment: removePdf,
       };
 
       if (isEditing && id) {
@@ -354,108 +371,91 @@ export const AdminNoticeEditorPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Media Uploads */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-slate-200">
-          {/* Featured Image */}
-          <div className="space-y-3">
-            <label className="block text-sm font-semibold text-slate-700">
-              Featured Image (JPG, PNG, WebP • Max 5 MB)
+        {/* Featured Image Upload */}
+        <div className="pt-4 border-t border-slate-200 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label htmlFor="featured-image-input" className="block text-sm font-semibold text-slate-800">
+              Featured Image <span className="text-slate-500 font-normal">(Optional)</span>
             </label>
-            <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-xl p-4 cursor-pointer hover:border-navy-600 hover:bg-slate-50 transition-colors">
-              <ImageIcon className="h-6 w-6 text-slate-400 mb-1.5" />
-              <span className="text-xs font-semibold text-slate-700">
-                {imageFile ? imageFile.name : 'Click to choose an image'}
-              </span>
-              <input
-                type="file"
-                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                className="hidden"
-                onChange={(e) => {
-                  const file = e.target.files?.[0] || null;
-                  setImageFile(file);
-                  if (file) setRemoveImage(false);
-                }}
-              />
-            </label>
+            <span className="text-xs font-medium text-slate-500">
+              JPG, JPEG, PNG, WebP • Max 5 MB
+            </span>
+          </div>
 
-            {displayedImage && (
-              <div className="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+          {!displayedImage ? (
+            <label
+              htmlFor="featured-image-input"
+              className="group flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-amber-300/90 bg-ivory-50/70 px-6 py-8 text-center cursor-pointer hover:border-orange-500 hover:bg-orange-50/50 transition-colors"
+            >
+              <div className="h-12 w-12 rounded-xl bg-white border border-amber-200 shadow-xs text-orange-600 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                <ImageIcon className="h-6 w-6" />
+              </div>
+              <p className="text-sm font-semibold text-navy-950">
+                Click to upload a featured announcement image
+              </p>
+              <p className="text-xs text-slate-500 mt-1">
+                Supports JPG, JPEG, PNG, and WebP up to 5 MB
+              </p>
+            </label>
+          ) : (
+            <div className="rounded-2xl border border-slate-200 bg-ivory-50/50 overflow-hidden shadow-xs">
+              <div className="bg-slate-100/80 flex items-center justify-center max-h-72 overflow-hidden">
                 {previewImgError ? (
-                  <div className="w-full h-40 flex items-center justify-center text-xs text-slate-500">
+                  <div className="w-full h-48 flex items-center justify-center text-xs text-slate-500">
                     Image preview unavailable
                   </div>
                 ) : (
                   <img
                     src={displayedImage}
-                    alt="Preview"
+                    alt="Featured notice preview"
                     onError={() => setPreviewImgError(true)}
-                    className="w-full h-40 object-cover"
+                    className="w-full max-h-72 object-contain"
                   />
                 )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setImageFile(null);
-                    setRemoveImage(true);
-                  }}
-                  className="absolute top-2 right-2 p-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-700"
-                  title="Remove featured image"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
               </div>
-            )}
-          </div>
 
-          {/* PDF Circular */}
-          <div className="space-y-3">
-            <label className="block text-sm font-semibold text-slate-700">
-              PDF Circular Attachment (PDF • Max 15 MB)
-            </label>
-            <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-xl p-4 cursor-pointer hover:border-navy-600 hover:bg-slate-50 transition-colors">
-              <Upload className="h-6 w-6 text-slate-400 mb-1.5" />
-              <span className="text-xs font-semibold text-slate-700">
-                {pdfFile ? pdfFile.name : 'Click to attach a PDF circular'}
-              </span>
-              <input
-                type="file"
-                accept=".pdf,application/pdf"
-                className="hidden"
-                onChange={(e) => {
-                  const file = e.target.files?.[0] || null;
-                  setPdfFile(file);
-                  if (file) setRemovePdf(false);
-                }}
-              />
-            </label>
-
-            {(pdfFile || (!removePdf && existingPdf)) && (
-              <div className="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs">
-                <div className="flex items-center gap-2 min-w-0">
-                  <FileText className="h-4 w-4 text-rose-600 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="font-semibold text-slate-900 truncate">
-                      {pdfFile ? pdfFile.name : existingPdf?.original_filename}
-                    </p>
-                    <p className="text-slate-500">
-                      {formatFileSize(pdfFile ? pdfFile.size : existingPdf?.file_size || 0)}
-                    </p>
-                  </div>
+              <div className="px-4 py-3 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-slate-900 truncate">
+                    {imageFile ? imageFile.name : existingImage?.original_filename || 'Featured Image'}
+                  </p>
+                  <p className="text-[11px] text-slate-500">
+                    {formatFileSize(imageFile ? imageFile.size : existingImage?.file_size || 0)}
+                  </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPdfFile(null);
-                    setRemovePdf(true);
-                  }}
-                  className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-100"
-                  title="Remove PDF attachment"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
+
+                <div className="flex items-center gap-2">
+                  <label
+                    htmlFor="featured-image-input"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-200 bg-ivory-50 hover:bg-orange-50 hover:border-orange-300 text-xs font-semibold text-navy-900 cursor-pointer transition-colors"
+                  >
+                    <ImageIcon className="h-3.5 w-3.5 text-orange-600" />
+                    Replace Image
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setImageFile(null);
+                      setRemoveImage(true);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 transition-colors"
+                    title="Remove featured image"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Remove
+                  </button>
+                </div>
               </div>
-            )}
-          </div>
+            </div>
+          )}
+
+          <input
+            id="featured-image-input"
+            type="file"
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            className="hidden"
+            onChange={handleImageSelect}
+          />
         </div>
 
         {/* Options */}

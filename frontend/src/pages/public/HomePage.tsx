@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -13,6 +13,7 @@ import {
   Users,
   XCircle,
 } from 'lucide-react';
+import { LatestAnnouncementModal } from '../../components/public/LatestAnnouncementModal';
 import { NoticeCard } from '../../components/public/NoticeCard';
 import { NoticeDetailModal } from '../../components/public/NoticeDetailModal';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
@@ -27,6 +28,43 @@ function pickVerifiedText(value: string | null | undefined, fallback: string): s
     return fallback;
   }
   return trimmed;
+}
+
+const ANNOUNCEMENT_SESSION_DISMISSED_KEY = 'vnv_announcement_popup_dismissed';
+const ANNOUNCEMENT_DISMISSED_ID_KEY = 'vnv_dismissed_announcement_id';
+
+function isAnnouncementDismissedInSession(noticeId: string): boolean {
+  try {
+    return (
+      window.sessionStorage.getItem(ANNOUNCEMENT_SESSION_DISMISSED_KEY) === '1' ||
+      window.sessionStorage.getItem(ANNOUNCEMENT_DISMISSED_ID_KEY) === noticeId
+    );
+  } catch {
+    return false;
+  }
+}
+
+function markAnnouncementDismissedInSession(noticeId: string): void {
+  try {
+    window.sessionStorage.setItem(ANNOUNCEMENT_SESSION_DISMISSED_KEY, '1');
+    window.sessionStorage.setItem(ANNOUNCEMENT_DISMISSED_ID_KEY, noticeId);
+  } catch {
+    // Ignore storage restrictions in private browsing modes
+  }
+}
+
+function selectLatestEligibleAnnouncement(items: NoticePublic[]): NoticePublic | null {
+  const nowMs = Date.now();
+  const eligible = items.filter(
+    (item) => !item.expires_at || new Date(item.expires_at).getTime() > nowMs
+  );
+  if (eligible.length === 0) return null;
+
+  return [...eligible].sort((a, b) => {
+    const aTime = new Date(a.published_at || a.created_at).getTime();
+    const bTime = new Date(b.published_at || b.created_at).getTime();
+    return bTime - aTime;
+  })[0];
 }
 
 const INSTITUTIONAL_PILLARS = [
@@ -69,18 +107,34 @@ export const HomePage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [noticesError, setNoticesError] = useState<string | null>(null);
   const [selectedNotice, setSelectedNotice] = useState<NoticePublic | null>(null);
+  const [popupNotice, setPopupNotice] = useState<NoticePublic | null>(null);
+  const isMountedRef = useRef(true);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
 
   const loadHomeData = useCallback(async () => {
     setLoading(true);
     setNoticesError(null);
     try {
       const [latestRes, profileRes] = await Promise.allSettled([
-        publicNoticeService.getPublicNotices({ page: 1, page_size: 4 }),
+        publicNoticeService.getPublicNotices({ page: 1, page_size: 12 }),
         publicNoticeService.getSchoolProfile(),
       ]);
 
+      if (!isMountedRef.current) return;
+
       if (latestRes.status === 'fulfilled') {
-        setLatestNotices(latestRes.value.items);
+        const items = latestRes.value.items;
+        setLatestNotices(items);
+        const latestEligible = selectLatestEligibleAnnouncement(items);
+        if (latestEligible && !isAnnouncementDismissedInSession(latestEligible.id)) {
+          setPopupNotice((current) => current ?? latestEligible);
+        }
       } else {
         setNoticesError(
           extractErrorMessage(
@@ -93,13 +147,25 @@ export const HomePage: React.FC = () => {
         setProfile(profileRes.value);
       }
     } finally {
-      setLoading(false);
+      if (isMountedRef.current) {
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     loadHomeData();
   }, [loadHomeData]);
+
+  const handleDismissAnnouncementPopup = useCallback((noticeId: string) => {
+    markAnnouncementDismissedInSession(noticeId);
+    setPopupNotice(null);
+  }, []);
+
+  const handleViewFullAnnouncement = useCallback((noticeId: string) => {
+    markAnnouncementDismissedInSession(noticeId);
+    setPopupNotice(null);
+  }, []);
 
   const overviewIntro = pickVerifiedText(
     profile?.introduction,
@@ -375,6 +441,12 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <LatestAnnouncementModal
+        notice={selectedNotice ? null : popupNotice}
+        onClose={handleDismissAnnouncementPopup}
+        onViewFullNotice={handleViewFullAnnouncement}
+      />
 
       <NoticeDetailModal notice={selectedNotice} onClose={() => setSelectedNotice(null)} />
     </div>
