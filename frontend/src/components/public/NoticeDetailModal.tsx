@@ -65,8 +65,8 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({ notice, on
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-slate-200 bg-ivory-100/70">
-          <div className="space-y-2">
+        <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-5 border-b border-slate-200 bg-ivory-100/70">
+          <div className="space-y-2 min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200">
                 {notice.category.name}
@@ -78,7 +78,7 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({ notice, on
                 </span>
               )}
             </div>
-            <h2 id="notice-detail-title" className="font-serif text-xl sm:text-2xl font-bold text-navy-950">
+            <h2 id="notice-detail-title" className="font-serif text-xl sm:text-2xl font-bold text-navy-950 break-words">
               {notice.title}
             </h2>
             <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
@@ -138,8 +138,8 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({ notice, on
             </div>
           )}
 
-          <div className="prose prose-slate max-w-none">
-            <p className="text-slate-700 leading-relaxed whitespace-pre-line text-[15px]">
+          <div className="prose prose-slate max-w-none min-w-0">
+            <p className="text-slate-700 leading-relaxed whitespace-pre-line break-words text-[15px]">
               {notice.description}
             </p>
           </div>
@@ -147,12 +147,12 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({ notice, on
           {notice.pdf_attachment && pdfUrl && (
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center">
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div className="h-10 w-10 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
                     <FileText className="h-5 w-5" />
                   </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-slate-900 break-all">
                       {notice.pdf_attachment.original_filename}
                     </p>
                     <p className="text-xs text-slate-500">

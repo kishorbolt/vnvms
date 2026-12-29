@@ -116,7 +116,7 @@ export const NoticeDetailPage: React.FC = () => {
             )}
           </div>
 
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-navy-950">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-navy-950 break-words">
             {notice.title}
           </h1>
 
@@ -146,8 +146,8 @@ export const NoticeDetailPage: React.FC = () => {
             </div>
           )}
 
-          <div className="prose prose-slate max-w-none">
-            <p className="text-slate-700 leading-relaxed whitespace-pre-line text-base">
+          <div className="prose prose-slate max-w-none min-w-0">
+            <p className="text-slate-700 leading-relaxed whitespace-pre-line break-words text-base">
               {notice.description}
             </p>
           </div>
@@ -155,12 +155,12 @@ export const NoticeDetailPage: React.FC = () => {
           {notice.pdf_attachment && pdfUrl && (
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center">
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div className="h-10 w-10 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
                     <FileText className="h-5 w-5" />
                   </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-slate-900 break-all">
                       {notice.pdf_attachment.original_filename}
                     </p>
                     <p className="text-xs text-slate-500">

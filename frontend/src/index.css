@@ -3,12 +3,31 @@
 @tailwind utilities;
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html {
     scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-ivory-50 text-slate-800 antialiased;
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  img,
+  svg,
+  video,
+  canvas,
+  iframe {
+    max-width: 100%;
   }
 
   h1,

@@ -46,7 +46,7 @@ export const AboutPage: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
       {/* Institutional Overview with Main Building Photo */}
       <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 min-w-0 space-y-4">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200">
             <MapPin className="h-3.5 w-3.5 text-orange-600" />
             {SCHOOL_INFO.location}
@@ -73,7 +73,7 @@ export const AboutPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-6 min-w-0">
           <div className="rounded-2xl overflow-hidden border border-amber-200/80 shadow-sm bg-white">
             <img
               src={CAMPUS_PHOTOS.mainBuilding.src}
@@ -81,7 +81,7 @@ export const AboutPage: React.FC = () => {
               loading="eager"
               className="w-full aspect-[16/10] object-cover object-center"
             />
-            <div className="px-4 py-3 bg-ivory-100 border-t border-amber-200/70 flex items-center justify-between gap-3">
+            <div className="px-4 py-3 bg-ivory-100 border-t border-amber-200/70 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
               <span className="text-xs font-semibold text-navy-950">
                 {CAMPUS_PHOTOS.mainBuilding.title}
               </span>
@@ -111,8 +111,8 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Principal's Message & Institutional Commitment */}
-      <section className="bg-gradient-to-br from-ivory-100 via-white to-orange-50/60 text-slate-800 rounded-2xl p-8 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center border border-amber-200/80 shadow-sm">
-        <div className="md:col-span-8 space-y-3">
+      <section className="bg-gradient-to-br from-ivory-100 via-white to-orange-50/60 text-slate-800 rounded-2xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center border border-amber-200/80 shadow-sm">
+        <div className="md:col-span-8 min-w-0 space-y-3">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-orange-600">
             <Compass className="h-4 w-4" />
             Principal&apos;s Message
@@ -121,7 +121,7 @@ export const AboutPage: React.FC = () => {
           <p className="text-sm sm:text-base text-slate-700 leading-relaxed">{principalMessage}</p>
         </div>
 
-        <div className="md:col-span-4 bg-white rounded-xl p-5 border border-amber-200/80 shadow-sm space-y-2.5 text-xs sm:text-sm text-slate-600">
+        <div className="md:col-span-4 min-w-0 bg-white rounded-xl p-5 border border-amber-200/80 shadow-sm space-y-2.5 text-xs sm:text-sm text-slate-600">
           <p className="font-semibold text-navy-950 flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-orange-600 shrink-0" />
             Campus &amp; Communication

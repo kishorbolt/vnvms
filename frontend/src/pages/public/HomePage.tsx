@@ -240,7 +240,7 @@ export const HomePage: React.FC = () => {
       <section className="bg-white border-y border-amber-100 py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-6 min-w-0 space-y-5">
               <p className="text-xs font-bold uppercase tracking-widest text-orange-600">
                 About Our Institution
               </p>
@@ -269,7 +269,7 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 min-w-0">
               <div className="rounded-2xl overflow-hidden border border-amber-200/80 shadow-md bg-white">
                 <img
                   src={CAMPUS_PHOTOS.mainBuilding.src}
@@ -277,7 +277,7 @@ export const HomePage: React.FC = () => {
                   loading="lazy"
                   className="w-full aspect-[16/10] object-cover object-center"
                 />
-                <div className="px-5 py-3.5 bg-ivory-100 border-t border-amber-200/70 text-navy-950 flex items-center justify-between gap-4">
+                <div className="px-5 py-3.5 bg-ivory-100 border-t border-amber-200/70 text-navy-950 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
                   <span className="text-sm font-semibold">{CAMPUS_PHOTOS.mainBuilding.title}</span>
                   <span className="text-xs text-orange-700 font-semibold shrink-0">
                     {SCHOOL_INFO.location}
@@ -338,7 +338,7 @@ export const HomePage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Link
             to="/infrastructure"
-            className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-orange-200 transition-all"
+            className="group min-w-0 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-orange-200 transition-all"
           >
             <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
               <img
@@ -367,7 +367,7 @@ export const HomePage: React.FC = () => {
 
           <Link
             to="/gallery"
-            className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-orange-200 transition-all"
+            className="group min-w-0 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-orange-200 transition-all"
           >
             <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
               <img
@@ -398,22 +398,22 @@ export const HomePage: React.FC = () => {
 
       {/* Verified Contact Strip */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
-        <div className="rounded-2xl bg-gradient-to-br from-ivory-100 via-white to-orange-50/70 text-slate-800 p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-amber-200/80 shadow-sm">
-          <div className="space-y-3 max-w-2xl">
+        <div className="rounded-2xl bg-gradient-to-br from-ivory-100 via-white to-orange-50/70 text-slate-800 p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-amber-200/80 shadow-sm">
+          <div className="space-y-3 max-w-2xl min-w-0">
             <p className="text-xs font-bold uppercase tracking-widest text-orange-600">
               Visit or Reach Us
             </p>
-            <h2 className="font-serif text-2xl font-bold text-navy-950">{SCHOOL_INFO.name}</h2>
+            <h2 className="font-serif text-2xl font-bold text-navy-950 break-words">{SCHOOL_INFO.name}</h2>
             <div className="space-y-2 text-sm text-slate-700">
               <p className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-orange-600 shrink-0 mt-1" />
-                <span>{SCHOOL_INFO.address}</span>
+                <span className="break-words">{SCHOOL_INFO.address}</span>
               </p>
-              <p className="flex items-center gap-2.5">
+              <p className="flex items-center gap-2.5 min-w-0">
                 <Mail className="h-4 w-4 text-orange-600 shrink-0" />
                 <a
                   href={`mailto:${SCHOOL_INFO.email}`}
-                  className="hover:text-orange-600 transition-colors font-medium"
+                  className="hover:text-orange-600 transition-colors font-medium break-all"
                 >
                   {SCHOOL_INFO.email}
                 </a>

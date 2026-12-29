@@ -105,12 +105,12 @@ export const AcademicsPage: React.FC = () => {
             return (
               <div
                 key={pillar.label}
-                className="p-5 rounded-xl bg-ivory-50 border border-slate-200 text-center space-y-2.5 hover:border-orange-300 hover:bg-orange-50/40 transition-colors"
+                className="min-w-0 p-4 sm:p-5 rounded-xl bg-ivory-50 border border-slate-200 text-center space-y-2.5 hover:border-orange-300 hover:bg-orange-50/40 transition-colors"
               >
                 <div className="h-10 w-10 rounded-lg bg-orange-50 border border-orange-200/80 text-orange-600 flex items-center justify-center mx-auto">
                   <Icon className="h-5 w-5" />
                 </div>
-                <p className="text-xs font-semibold text-slate-800">{pillar.label}</p>
+                <p className="text-xs font-semibold text-slate-800 break-words">{pillar.label}</p>
               </div>
             );
           })}

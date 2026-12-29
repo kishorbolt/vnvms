@@ -59,7 +59,7 @@ export const InfrastructurePage: React.FC = () => {
         {CAMPUS_FACILITIES.map((facility) => (
           <article
             key={facility.title}
-            className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-orange-200 transition-all flex flex-col"
+            className="min-w-0 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-orange-200 transition-all flex flex-col"
           >
             <div className="aspect-[16/10] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
               <img

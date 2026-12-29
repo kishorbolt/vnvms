@@ -24,12 +24,12 @@ export const PublicLayout: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-ivory-50 text-slate-800">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-ivory-50 text-slate-800">
       {/* Top Institutional Bar */}
       <div className="bg-ivory-100 text-slate-700 text-xs border-b border-amber-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <span className="inline-flex items-center gap-1.5 text-slate-700 font-medium">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 min-w-0">
+            <span className="inline-flex items-center gap-1.5 text-slate-700 font-medium min-w-0 break-words">
               <MapPin className="h-3.5 w-3.5 text-orange-600 shrink-0" />
               <span>Ramachandrapuram, Ambur – 635808, Tamil Nadu</span>
             </span>
@@ -56,15 +56,15 @@ export const PublicLayout: React.FC = () => {
       </div>
 
       {/* Main Navigation */}
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
-          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0">
-            <SchoolEmblem className="h-10 w-10 sm:h-12 sm:w-12" />
-            <div className="min-w-0">
+      <header className="sticky top-0 z-40 w-full bg-white border-b border-slate-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-initial">
+            <SchoolEmblem className="h-9 w-9 sm:h-12 sm:w-12" />
+            <div className="min-w-0 flex-1">
               <p className="font-serif text-sm sm:text-base xl:text-lg font-bold text-navy-950 leading-tight truncate">
                 {SCHOOL_INFO.shortName}
               </p>
-              <p className="text-[10px] sm:text-[11px] font-semibold text-orange-600 tracking-wide uppercase truncate max-w-[185px] sm:max-w-[230px] xl:max-w-none">
+              <p className="text-[10px] sm:text-[11px] font-semibold text-orange-600 tracking-wide uppercase truncate sm:max-w-[230px] xl:max-w-none">
                 {SCHOOL_INFO.subtitle}
               </p>
             </div>
@@ -185,20 +185,20 @@ export const PublicLayout: React.FC = () => {
       </header>
 
       {/* Page Body */}
-      <main className="flex-1">
+      <main className="flex-1 min-w-0 w-full">
         <Outlet />
       </main>
 
       {/* Footer */}
       <footer className="bg-ivory-100 text-slate-700 mt-16 border-t-4 border-orange-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10">
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3.5">
+          <div className="md:col-span-5 min-w-0 space-y-4">
+            <div className="flex items-center gap-3.5 min-w-0">
               <div className="bg-white rounded-xl p-1.5 border border-amber-200/80 shadow-sm shrink-0">
                 <SchoolEmblem className="h-11 w-11" />
               </div>
-              <div>
-                <h3 className="font-serif text-base sm:text-lg font-bold text-navy-950 leading-snug">
+              <div className="min-w-0">
+                <h3 className="font-serif text-base sm:text-lg font-bold text-navy-950 leading-snug break-words">
                   {SCHOOL_INFO.name}
                 </h3>
                 <p className="text-xs font-semibold text-orange-600 mt-0.5">
@@ -212,13 +212,13 @@ export const PublicLayout: React.FC = () => {
             </p>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-3 min-w-0">
             <h4 className="text-xs font-bold text-orange-700 uppercase tracking-wider mb-3.5">
               Quick Links
             </h4>
             <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-4 gap-y-2 text-sm">
               {FOOTER_NAV_ITEMS.map((item) => (
-                <li key={item.to}>
+                <li key={item.to} className="min-w-0">
                   <Link
                     to={item.to}
                     className="text-slate-700 hover:text-orange-600 transition-colors"
@@ -230,7 +230,7 @@ export const PublicLayout: React.FC = () => {
             </ul>
           </div>
 
-          <div className="md:col-span-4 space-y-3 text-sm">
+          <div className="md:col-span-4 min-w-0 space-y-3 text-sm">
             <h4 className="text-xs font-bold text-orange-700 uppercase tracking-wider mb-3.5">
               School Address &amp; Contact
             </h4>

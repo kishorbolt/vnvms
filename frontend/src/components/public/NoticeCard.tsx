@@ -14,7 +14,7 @@ export const NoticeCard: React.FC<NoticeCardProps> = ({ notice, onSelect }) => {
 
   return (
     <article
-      className="group bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-navy-200 transition-all duration-200 flex flex-col"
+      className="group w-full min-w-0 bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-navy-200 transition-all duration-200 flex flex-col"
     >
       {imageUrl && !imageError && (
         <div className="w-full bg-ivory-50 border-b border-amber-100/80 p-2 sm:p-3 flex items-center justify-center overflow-hidden">
@@ -28,9 +28,9 @@ export const NoticeCard: React.FC<NoticeCardProps> = ({ notice, onSelect }) => {
         </div>
       )}
 
-      <div className="p-5 flex-1 flex flex-col">
+      <div className="p-5 flex-1 min-w-0 flex flex-col">
         <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 max-w-full break-words">
             {notice.category.name}
           </span>
           {notice.is_pinned && (
@@ -41,11 +41,11 @@ export const NoticeCard: React.FC<NoticeCardProps> = ({ notice, onSelect }) => {
           )}
         </div>
 
-        <h3 className="font-serif text-lg font-bold text-navy-950 group-hover:text-orange-700 transition-colors line-clamp-2 mb-2">
+        <h3 className="font-serif text-lg font-bold text-navy-950 group-hover:text-orange-700 transition-colors line-clamp-2 break-words mb-2">
           {notice.title}
         </h3>
 
-        <p className="text-sm text-slate-600 line-clamp-3 mb-4 flex-1 whitespace-pre-line">
+        <p className="text-sm text-slate-600 line-clamp-3 break-words mb-4 flex-1 whitespace-pre-line">
           {notice.description}
         </p>
 

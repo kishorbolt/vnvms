@@ -146,7 +146,7 @@ export const LatestAnnouncementModal: React.FC<LatestAnnouncementModalProps> = (
 
           <h2
             id={titleId}
-            className="font-serif text-xl sm:text-2xl font-bold text-navy-950 leading-snug"
+            className="font-serif text-xl sm:text-2xl font-bold text-navy-950 leading-snug break-words"
           >
             {notice.title}
           </h2>
@@ -166,7 +166,7 @@ export const LatestAnnouncementModal: React.FC<LatestAnnouncementModalProps> = (
 
           <p
             id={descriptionId}
-            className="text-sm sm:text-[15px] text-slate-700 leading-relaxed whitespace-pre-line"
+            className="text-sm sm:text-[15px] text-slate-700 leading-relaxed whitespace-pre-line break-words"
           >
             {notice.description}
           </p>

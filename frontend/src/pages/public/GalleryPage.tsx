@@ -190,7 +190,7 @@ export const GalleryPage: React.FC = () => {
               key={item.id}
               type="button"
               onClick={() => setPreviewItem(item)}
-              className="group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-orange-200 transition-all"
+              className="group w-full min-w-0 text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-orange-200 transition-all"
             >
               {item.src && !brokenImages[item.id] ? (
                 <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
@@ -209,11 +209,11 @@ export const GalleryPage: React.FC = () => {
                   <ImageIcon className="h-8 w-8" />
                 </div>
               )}
-              <div className="p-4">
+              <div className="p-4 min-w-0">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-orange-600">
                   {item.category}
                 </span>
-                <h2 className="font-serif font-bold text-navy-950 mt-1 group-hover:text-orange-700 transition-colors">
+                <h2 className="font-serif font-bold text-navy-950 mt-1 group-hover:text-orange-700 transition-colors break-words">
                   {item.title}
                 </h2>
                 {item.description && (
