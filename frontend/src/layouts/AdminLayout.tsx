@@ -4,7 +4,6 @@ import {
   Bell,
   ExternalLink,
   GraduationCap,
-  Image as ImageIcon,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -20,7 +19,6 @@ const ADMIN_NAV = [
   { label: 'Dashboard', to: '/admin/dashboard', icon: LayoutDashboard },
   { label: 'All Notices', to: '/admin/notices', icon: Bell },
   { label: 'Create Notice', to: '/admin/notices/create', icon: PlusCircle },
-  { label: 'Media Library', to: '/admin/media', icon: ImageIcon },
   { label: 'Admission Enquiries', to: '/admin/enquiries', icon: GraduationCap },
 ];
 
