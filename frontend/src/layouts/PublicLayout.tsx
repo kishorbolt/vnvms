@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Bell, ExternalLink, Mail, MapPin, Menu, X } from 'lucide-react';
+import { ArrowRight, Bell, ExternalLink, Mail, MapPin, Megaphone, Menu, X } from 'lucide-react';
 import { SchoolEmblem } from '../components/common/SchoolEmblem';
 import { SCHOOL_INFO } from '../constants/schoolInfo';
 
@@ -25,6 +25,33 @@ export const PublicLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-ivory-50 text-slate-800">
+      {/* Top Admission Announcement Banner */}
+      <div
+        role="region"
+        aria-label="Admission Announcement"
+        className="w-full bg-gradient-to-r from-amber-300 via-orange-300 to-amber-300 text-navy-950 border-b border-orange-400/60"
+      >
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 min-w-0 text-xs sm:text-sm font-bold tracking-wide text-navy-950">
+            <Megaphone className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-navy-900 shrink-0" aria-hidden="true" />
+            <span>🎓 ADMISSIONS OPEN</span>
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-white/90 text-navy-950 border border-navy-900/15 font-extrabold tracking-wider shadow-2xs">
+              2027–2028
+            </span>
+          </div>
+          <Link
+            to="/contact"
+            className="group inline-flex items-center gap-1 px-3 py-1 rounded-full bg-navy-950 hover:bg-navy-900 text-amber-100 hover:text-white text-[11px] sm:text-xs font-semibold shadow-xs transition-colors shrink-0"
+          >
+            <span>Enquire Now</span>
+            <ArrowRight
+              className="h-3 w-3 group-hover:translate-x-0.5 transition-transform"
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
+      </div>
+
       {/* Top Institutional Bar */}
       <div className="bg-ivory-100 text-slate-700 text-xs border-b border-amber-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
