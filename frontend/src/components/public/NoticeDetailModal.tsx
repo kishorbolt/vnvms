@@ -128,12 +128,12 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({ notice, on
         {/* Scrollable Content */}
         <div className="p-6 overflow-y-auto space-y-6">
           {imageUrl && !imageError && (
-            <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+            <div className="rounded-xl overflow-hidden border border-amber-200/70 bg-ivory-50 p-2 flex items-center justify-center">
               <img
                 src={imageUrl}
                 alt={notice.title}
                 onError={() => setImageError(true)}
-                className="w-full max-h-96 object-contain mx-auto"
+                className="w-full h-auto max-h-[65vh] sm:max-h-[28rem] object-contain object-center mx-auto"
               />
             </div>
           )}

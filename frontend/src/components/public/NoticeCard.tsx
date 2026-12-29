@@ -17,12 +17,12 @@ export const NoticeCard: React.FC<NoticeCardProps> = ({ notice, onSelect }) => {
       className="group bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-navy-200 transition-all duration-200 flex flex-col"
     >
       {imageUrl && !imageError && (
-        <div className="aspect-[16/9] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+        <div className="w-full bg-ivory-50 border-b border-amber-100/80 p-2 sm:p-3 flex items-center justify-center overflow-hidden">
           <img
             src={imageUrl}
             alt={notice.title}
             onError={() => setImageError(true)}
-            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+            className="w-full h-auto max-h-60 sm:max-h-64 object-contain object-center"
             loading="lazy"
           />
         </div>

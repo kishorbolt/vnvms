@@ -152,14 +152,14 @@ export const LatestAnnouncementModal: React.FC<LatestAnnouncementModalProps> = (
           </h2>
 
           {imageUrl && !imageError && (
-            <div className="rounded-xl overflow-hidden border border-amber-200/70 bg-ivory-50">
+            <div className="rounded-xl overflow-hidden border border-amber-200/70 bg-ivory-50 p-2 flex items-center justify-center">
               <img
                 src={imageUrl}
                 alt={notice.title}
                 loading="eager"
                 decoding="async"
                 onError={() => setImageError(true)}
-                className="w-full max-h-[38vh] sm:max-h-80 object-contain mx-auto"
+                className="w-full h-auto max-h-[38vh] sm:max-h-80 object-contain object-center mx-auto"
               />
             </div>
           )}
