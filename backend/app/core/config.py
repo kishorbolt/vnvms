@@ -7,6 +7,12 @@ from typing import List, Union
 
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+import os
+
+print("===== RAILWAY ENV CHECK =====")
+print("DATABASE_URL:", bool(os.getenv("DATABASE_URL")))
+print("JWT_SECRET_KEY:", bool(os.getenv("JWT_SECRET_KEY")))
+print("=============================")
 
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -21,6 +27,12 @@ class Settings(BaseSettings):
     API_V1_PREFIX: str = "/api/v1"
 
     DATABASE_URL: str
+
+def debug_environment():
+    import os
+
+    print("DATABASE_URL exists:", bool(os.getenv("DATABASE_URL")))
+    print("JWT_SECRET_KEY exists:", bool(os.getenv("JWT_SECRET_KEY")))
 
     # PostgreSQL connection pooling & safety timeouts (tuned for concurrent read bursts)
     DB_POOL_SIZE: int = Field(default=20, ge=1, le=200)
