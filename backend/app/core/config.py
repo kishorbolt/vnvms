@@ -22,18 +22,12 @@ class Settings(BaseSettings):
     """Application settings with strict environment-based configuration."""
 
     APP_NAME: str = "V Nalini Vidyalaya School CMS API"
-    APP_ENV: str = "development"
+    APP_ENV: str = "production"
     DEBUG: bool = False
     API_V1_PREFIX: str = "/api/v1"
 
     DATABASE_URL: str
-
-def debug_environment():
-    import os
-
-    print("DATABASE_URL exists:", bool(os.getenv("DATABASE_URL")))
-    print("JWT_SECRET_KEY exists:", bool(os.getenv("JWT_SECRET_KEY")))
-
+    
     # PostgreSQL connection pooling & safety timeouts (tuned for concurrent read bursts)
     DB_POOL_SIZE: int = Field(default=20, ge=1, le=200)
     DB_MAX_OVERFLOW: int = Field(default=30, ge=0, le=200)
