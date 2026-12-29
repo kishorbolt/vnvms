@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Image as ImageIcon, RefreshCw, X, XCircle } from 'lucide-react';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { CAMPUS_PHOTOS, SCHOOL_INFO } from '../../constants/schoolInfo';
-import { noticeService } from '../../services/noticeService';
+import { publicNoticeService } from '../../services/publicNoticeService';
 import { GalleryItem } from '../../types/api';
 import { extractErrorMessage, resolveMediaUrl } from '../../utils/format';
 
@@ -83,7 +83,7 @@ export const GalleryPage: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await noticeService.getPublicGallery();
+      const data = await publicNoticeService.getPublicGallery();
       const verifiedUploads = data
         .filter((item) => !isDemoGalleryItem(item))
         .map((item) => ({

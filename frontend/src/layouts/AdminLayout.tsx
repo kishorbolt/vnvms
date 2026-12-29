@@ -13,6 +13,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { SchoolEmblem } from '../components/common/SchoolEmblem';
 import { SCHOOL_INFO } from '../constants/schoolInfo';
+import { getPublicSiteUrl } from '../utils/format';
 
 const ADMIN_NAV = [
   { label: 'Dashboard', to: '/admin/dashboard', icon: LayoutDashboard },
@@ -25,6 +26,8 @@ export const AdminLayout: React.FC = () => {
   const { admin, logout } = useAuth();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const isStandaloneAdmin = import.meta.env.VITE_APP_TARGET === 'admin';
+  const publicSiteUrl = getPublicSiteUrl();
 
   const handleLogout = async () => {
     await logout();
@@ -96,15 +99,27 @@ export const AdminLayout: React.FC = () => {
         </nav>
 
         <div className="p-4 border-t border-slate-200 bg-ivory-50/70 space-y-2">
-          <Link
-            to="/notices"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold bg-white border border-amber-200 text-navy-900 hover:bg-orange-50 hover:border-orange-300 transition-colors"
-          >
-            View Public Notice Board
-            <ExternalLink className="h-3.5 w-3.5 text-orange-600" />
-          </Link>
+          {isStandaloneAdmin ? (
+            <a
+              href={`${publicSiteUrl}/notices`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold bg-white border border-amber-200 text-navy-900 hover:bg-orange-50 hover:border-orange-300 transition-colors"
+            >
+              View Public Notice Board
+              <ExternalLink className="h-3.5 w-3.5 text-orange-600" />
+            </a>
+          ) : (
+            <Link
+              to="/notices"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold bg-white border border-amber-200 text-navy-900 hover:bg-orange-50 hover:border-orange-300 transition-colors"
+            >
+              View Public Notice Board
+              <ExternalLink className="h-3.5 w-3.5 text-orange-600" />
+            </Link>
+          )}
           <button
             type="button"
             onClick={handleLogout}

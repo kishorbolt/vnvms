@@ -2,6 +2,23 @@ import axios from 'axios';
 
 const configuredApiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
 
+function isValidHttpUrl(value: string): boolean {
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+export function getPublicSiteUrl(): string {
+  return (import.meta.env.VITE_PUBLIC_SITE_URL || 'https://www.vnvms.website')
+    .trim()
+    .replace(/\/+$/, '');
+}
+
+let apiConfigError: string | null = null;
+
 function resolveApiBaseUrl(): string {
   // In Vite dev mode, use same-origin relative URLs when targeting local backend
   // so the Vite dev proxy forwards /api and /uploads without cross-origin failures.
@@ -13,6 +30,13 @@ function resolveApiBaseUrl(): string {
   }
 
   if (configuredApiBaseUrl) {
+    if (!isValidHttpUrl(configuredApiBaseUrl) || /YOUR-RAILWAY/i.test(configuredApiBaseUrl)) {
+      apiConfigError =
+        'Invalid backend API configuration (VITE_API_BASE_URL must be a valid http/https origin).';
+      console.error(`[Configuration Error] ${apiConfigError}`);
+      return '';
+    }
+
     if (typeof window !== 'undefined') {
       try {
         const parsed = new URL(configuredApiBaseUrl);
@@ -31,13 +55,18 @@ function resolveApiBaseUrl(): string {
     return configuredApiBaseUrl;
   }
 
-  if (typeof window !== 'undefined' && window.location?.hostname) {
-    return `${window.location.protocol}//${window.location.hostname}:8000`;
+  if (import.meta.env.PROD) {
+    apiConfigError =
+      'Backend API URL is not configured (VITE_API_BASE_URL is required in production).';
+    console.error(`[Configuration Error] ${apiConfigError}`);
+    return '';
   }
+
   return 'http://localhost:8000';
 }
 
 export const API_BASE_URL = resolveApiBaseUrl();
+export const API_CONFIG_ERROR: string | null = apiConfigError;
 
 export function resolveMediaUrl(url?: string | null): string | null {
   if (!url) return null;

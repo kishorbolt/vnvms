@@ -13,7 +13,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
-import { noticeService } from '../../services/noticeService';
+import { publicNoticeService } from '../../services/publicNoticeService';
 import { NoticePublic } from '../../types/api';
 import {
   extractErrorMessage,
@@ -39,7 +39,7 @@ export const NoticeDetailPage: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await noticeService.getPublicNoticeById(id);
+      const data = await publicNoticeService.getPublicNoticeById(id);
       setNotice(data);
     } catch (err) {
       setError(extractErrorMessage(err, 'Unable to load notice details.'));

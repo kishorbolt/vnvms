@@ -17,7 +17,7 @@ import { NoticeCard } from '../../components/public/NoticeCard';
 import { NoticeDetailModal } from '../../components/public/NoticeDetailModal';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { CAMPUS_PHOTOS, SCHOOL_INFO, isPlaceholderText } from '../../constants/schoolInfo';
-import { noticeService } from '../../services/noticeService';
+import { publicNoticeService } from '../../services/publicNoticeService';
 import { NoticePublic, SchoolProfile } from '../../types/api';
 import { extractErrorMessage } from '../../utils/format';
 
@@ -75,8 +75,8 @@ export const HomePage: React.FC = () => {
     setNoticesError(null);
     try {
       const [latestRes, profileRes] = await Promise.allSettled([
-        noticeService.getPublicNotices({ page: 1, page_size: 4 }),
-        noticeService.getSchoolProfile(),
+        publicNoticeService.getPublicNotices({ page: 1, page_size: 4 }),
+        publicNoticeService.getSchoolProfile(),
       ]);
 
       if (latestRes.status === 'fulfilled') {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Bell, ExternalLink, Mail, MapPin, Menu, ShieldCheck, X } from 'lucide-react';
+import { Bell, ExternalLink, Mail, MapPin, Menu, X } from 'lucide-react';
 import { SchoolEmblem } from '../components/common/SchoolEmblem';
 import { SCHOOL_INFO } from '../constants/schoolInfo';
 
@@ -51,13 +51,6 @@ export const PublicLayout: React.FC = () => {
               <span>Directions</span>
               <ExternalLink className="h-3 w-3" />
             </a>
-            <Link
-              to="/admin/login"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-amber-200/90 text-navy-900 hover:text-orange-700 hover:border-orange-300 font-semibold transition-colors shadow-2xs"
-            >
-              <ShieldCheck className="h-3.5 w-3.5 text-orange-600" />
-              <span>Admin Portal</span>
-            </Link>
           </div>
         </div>
       </div>

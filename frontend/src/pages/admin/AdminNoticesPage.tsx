@@ -15,7 +15,7 @@ import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { PaginationControls } from '../../components/common/PaginationControls';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { NoticeDetailModal } from '../../components/public/NoticeDetailModal';
-import { noticeService } from '../../services/noticeService';
+import { adminNoticeService } from '../../services/adminNoticeService';
 import { NoticeAdmin, NoticeCategory, NoticeStatus, PaginationMeta } from '../../types/api';
 import { extractErrorMessage, formatDate } from '../../utils/format';
 
@@ -44,14 +44,14 @@ export const AdminNoticesPage: React.FC = () => {
   const [previewNotice, setPreviewNotice] = useState<NoticeAdmin | null>(null);
 
   useEffect(() => {
-    noticeService.getAdminCategories().then(setCategories).catch(() => {});
+    adminNoticeService.getAdminCategories().then(setCategories).catch(() => {});
   }, []);
 
   const loadNotices = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await noticeService.getAdminNotices({
+      const data = await adminNoticeService.getAdminNotices({
         page,
         page_size: 15,
         status: statusFilter,
@@ -76,7 +76,7 @@ export const AdminNoticesPage: React.FC = () => {
     setError(null);
     setFeedback(null);
     try {
-      await noticeService.publishNotice(id);
+      await adminNoticeService.publishNotice(id);
       setFeedback('Notice published and is now visible on the public Notice Board.');
       await loadNotices();
     } catch (err) {
@@ -91,7 +91,7 @@ export const AdminNoticesPage: React.FC = () => {
     setError(null);
     setFeedback(null);
     try {
-      await noticeService.archiveNotice(id);
+      await adminNoticeService.archiveNotice(id);
       setFeedback('Notice archived and removed from public view.');
       await loadNotices();
     } catch (err) {
@@ -107,7 +107,7 @@ export const AdminNoticesPage: React.FC = () => {
     setError(null);
     setFeedback(null);
     try {
-      await noticeService.deleteNotice(notice.id);
+      await adminNoticeService.deleteNotice(notice.id);
       setFeedback('Notice deleted permanently.');
       await loadNotices();
     } catch (err) {

@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Building2, ExternalLink, Mail, MapPin, Navigation } from 'lucide-react';
 import { CAMPUS_PHOTOS, SCHOOL_INFO, isPlaceholderText } from '../../constants/schoolInfo';
-import { noticeService } from '../../services/noticeService';
+import { publicNoticeService } from '../../services/publicNoticeService';
 import { SchoolProfile } from '../../types/api';
 
 export const ContactPage: React.FC = () => {
   const [profile, setProfile] = useState<SchoolProfile | null>(null);
 
   useEffect(() => {
-    noticeService.getSchoolProfile().then(setProfile).catch(() => {});
+    publicNoticeService.getSchoolProfile().then(setProfile).catch(() => {});
   }, []);
 
   const schoolName =

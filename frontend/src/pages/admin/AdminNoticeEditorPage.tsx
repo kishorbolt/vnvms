@@ -12,7 +12,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
-import { noticeService } from '../../services/noticeService';
+import { adminNoticeService } from '../../services/adminNoticeService';
 import { MediaAsset, NoticeCategory, NoticeStatus } from '../../types/api';
 import {
   extractErrorMessage,
@@ -59,14 +59,14 @@ export const AdminNoticeEditorPage: React.FC = () => {
     setLoading(true);
     setLoadError(null);
     try {
-      const cats = await noticeService.getAdminCategories();
+      const cats = await adminNoticeService.getAdminCategories();
       setCategories(cats);
       if (!isEditing && cats.length > 0) {
         setCategoryId((prev) => prev || cats[0].id);
       }
 
       if (id) {
-        const notice = await noticeService.getAdminNoticeById(id);
+        const notice = await adminNoticeService.getAdminNoticeById(id);
         setTitle(notice.title);
         setDescription(notice.description);
         setCategoryId(notice.category.id);
@@ -170,9 +170,9 @@ export const AdminNoticeEditorPage: React.FC = () => {
       };
 
       if (isEditing && id) {
-        await noticeService.updateNotice(id, payload, setUploadProgress);
+        await adminNoticeService.updateNotice(id, payload, setUploadProgress);
       } else {
-        await noticeService.createNotice(payload, setUploadProgress);
+        await adminNoticeService.createNotice(payload, setUploadProgress);
       }
       navigate('/admin/notices', { replace: true });
     } catch (err) {

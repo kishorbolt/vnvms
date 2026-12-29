@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import { authService } from '../services/authService';
-import { clearStoredToken, getStoredToken } from '../services/apiClient';
+import { AUTH_UNAUTHORIZED_EVENT, clearStoredToken, getStoredToken } from '../services/apiClient';
 import { AdminProfile } from '../types/api';
 
 interface AuthContextValue {
@@ -42,6 +42,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     refreshProfile();
   }, [refreshProfile]);
+
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      setAdmin(null);
+    };
+    window.addEventListener(AUTH_UNAUTHORIZED_EVENT, handleUnauthorized);
+    return () => window.removeEventListener(AUTH_UNAUTHORIZED_EVENT, handleUnauthorized);
+  }, []);
 
   const login = useCallback(async (identifier: string, password: string) => {
     const response = await authService.login(identifier, password);

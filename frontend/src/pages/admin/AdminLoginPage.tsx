@@ -4,7 +4,7 @@ import { ArrowLeft, Lock, LogIn, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { SchoolEmblem } from '../../components/common/SchoolEmblem';
 import { SCHOOL_INFO } from '../../constants/schoolInfo';
-import { extractErrorMessage } from '../../utils/format';
+import { extractErrorMessage, getPublicSiteUrl } from '../../utils/format';
 
 export const AdminLoginPage: React.FC = () => {
   const { isAuthenticated, login } = useAuth();
@@ -15,6 +15,8 @@ export const AdminLoginPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const isStandaloneAdmin = import.meta.env.VITE_APP_TARGET === 'admin';
+  const publicSiteUrl = getPublicSiteUrl();
 
   if (isAuthenticated) {
     const target = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname || '/admin/dashboard';
@@ -108,10 +110,20 @@ export const AdminLoginPage: React.FC = () => {
           </form>
 
           <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-            <Link to="/" className="inline-flex items-center gap-1 text-orange-700 font-semibold hover:underline">
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Back to School Website
-            </Link>
+            {isStandaloneAdmin ? (
+              <a
+                href={publicSiteUrl}
+                className="inline-flex items-center gap-1 text-orange-700 font-semibold hover:underline"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back to School Website
+              </a>
+            ) : (
+              <Link to="/" className="inline-flex items-center gap-1 text-orange-700 font-semibold hover:underline">
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back to School Website
+              </Link>
+            )}
             <span>{SCHOOL_INFO.location}</span>
           </div>
         </div>

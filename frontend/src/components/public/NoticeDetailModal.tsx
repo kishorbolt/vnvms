@@ -10,16 +10,19 @@ import {
   Video,
   X,
 } from 'lucide-react';
-import { NoticePublic } from '../../types/api';
+import { NoticeAdmin, NoticePublic } from '../../types/api';
 import {
   formatDate,
   formatFileSize,
+  getPublicSiteUrl,
   getYouTubeEmbedUrl,
   resolveMediaUrl,
 } from '../../utils/format';
 
+type ModalNotice = NoticePublic & Partial<Pick<NoticeAdmin, 'status' | 'is_expired'>>;
+
 interface NoticeDetailModalProps {
-  notice: NoticePublic | null;
+  notice: ModalNotice | null;
   onClose: () => void;
 }
 
@@ -44,6 +47,10 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({ notice, on
   const imageUrl = resolveMediaUrl(notice.featured_image?.public_url);
   const pdfUrl = resolveMediaUrl(notice.pdf_attachment?.public_url);
   const embedUrl = getYouTubeEmbedUrl(notice.video_url);
+  const isStandaloneAdmin = import.meta.env.VITE_APP_TARGET === 'admin';
+  const isPubliclyAccessible =
+    notice.status === undefined || (notice.status === 'PUBLISHED' && !notice.is_expired);
+  const publicNoticeUrl = `${getPublicSiteUrl()}/notices/${notice.id}`;
 
   return (
     <div
@@ -85,14 +92,27 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({ notice, on
                   Valid Until: {formatDate(notice.expires_at)}
                 </span>
               )}
-              <Link
-                to={`/notices/${notice.id}`}
-                onClick={onClose}
-                className="inline-flex items-center gap-1 text-orange-700 font-semibold hover:underline"
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-                Open Full Page
-              </Link>
+              {isPubliclyAccessible &&
+                (isStandaloneAdmin ? (
+                  <a
+                    href={publicNoticeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-orange-700 font-semibold hover:underline"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Open Full Page
+                  </a>
+                ) : (
+                  <Link
+                    to={`/notices/${notice.id}`}
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1 text-orange-700 font-semibold hover:underline"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Open Full Page
+                  </Link>
+                ))}
             </div>
           </div>
           <button

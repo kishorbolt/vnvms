@@ -5,7 +5,7 @@ import { PaginationControls } from '../../components/common/PaginationControls';
 import { NoticeCard } from '../../components/public/NoticeCard';
 import { NoticeDetailModal } from '../../components/public/NoticeDetailModal';
 import { SCHOOL_INFO } from '../../constants/schoolInfo';
-import { noticeService } from '../../services/noticeService';
+import { publicNoticeService } from '../../services/publicNoticeService';
 import { NoticeCategory, NoticePublic, PaginationMeta } from '../../types/api';
 import { extractErrorMessage } from '../../utils/format';
 
@@ -34,7 +34,7 @@ export const NoticeBoardPage: React.FC = () => {
 
   const fetchCategories = useCallback(async () => {
     try {
-      const data = await noticeService.getPublicCategories();
+      const data = await publicNoticeService.getPublicCategories();
       setCategories(data);
     } catch (err) {
       if (import.meta.env.DEV) {
@@ -52,7 +52,7 @@ export const NoticeBoardPage: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const response = await noticeService.getPublicNotices({
+      const response = await publicNoticeService.getPublicNotices({
         page,
         page_size: 9,
         category_slug: selectedCategory || undefined,

@@ -5,8 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:public": "vite --mode public",
+    "dev:admin": "vite --mode admin",
+    "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "build:public": "tsc --noEmit && vite build --mode public",
+    "build:admin": "tsc --noEmit && vite build --mode admin",
+    "preview": "vite preview",
+    "preview:public": "vite preview --mode public",
+    "preview:admin": "vite preview --mode admin"
   },
   "dependencies": {
     "axios": "^1.7.9",
@@ -17,6 +24,7 @@
     "recharts": "^2.15.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",

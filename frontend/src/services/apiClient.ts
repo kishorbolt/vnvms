@@ -1,7 +1,7 @@
-import axios from 'axios';
-import { API_BASE_URL } from '../utils/format';
+import { createBaseApiClient } from './publicApiClient';
 
 const TOKEN_STORAGE_KEY = 'vnv_admin_access_token';
+export const AUTH_UNAUTHORIZED_EVENT = 'vnv:auth-unauthorized';
 
 export function getStoredToken(): string | null {
   return localStorage.getItem(TOKEN_STORAGE_KEY);
@@ -15,10 +15,7 @@ export function clearStoredToken(): void {
   localStorage.removeItem(TOKEN_STORAGE_KEY);
 }
 
-export const apiClient = axios.create({
-  baseURL: `${API_BASE_URL}/api/v1`,
-  timeout: 30000,
-});
+export const apiClient = createBaseApiClient();
 
 apiClient.interceptors.request.use((config) => {
   const token = getStoredToken();
@@ -31,14 +28,11 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (import.meta.env.DEV && axios.isAxiosError(error)) {
-      const method = (error.config?.method || 'GET').toUpperCase();
-      const url = `${error.config?.baseURL || ''}${error.config?.url || ''}`;
-      const status = error.response?.status ?? 'NETWORK_ERROR';
-      console.error(`[API Error] ${method} ${url} -> ${status}`, error.code || error.message);
-    }
-    if (error.response?.status === 401 && window.location.pathname.startsWith('/admin') && window.location.pathname !== '/admin/login') {
+    const isAdminContext =
+      window.location.pathname.startsWith('/admin') || import.meta.env.VITE_APP_TARGET === 'admin';
+    if (error.response?.status === 401 && isAdminContext && window.location.pathname !== '/admin/login') {
       clearStoredToken();
+      window.dispatchEvent(new Event(AUTH_UNAUTHORIZED_EVENT));
     }
     return Promise.reject(error);
   }

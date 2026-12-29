@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Compass, Eye, MapPin, ShieldCheck, Target } from 'lucide-react';
 import { CAMPUS_PHOTOS, SCHOOL_INFO, isPlaceholderText } from '../../constants/schoolInfo';
-import { noticeService } from '../../services/noticeService';
+import { publicNoticeService } from '../../services/publicNoticeService';
 import { SchoolProfile } from '../../types/api';
 
 function pickVerifiedText(value: string | null | undefined, fallback: string): string {
@@ -17,7 +17,7 @@ export const AboutPage: React.FC = () => {
   const [profile, setProfile] = useState<SchoolProfile | null>(null);
 
   useEffect(() => {
-    noticeService.getSchoolProfile().then(setProfile).catch(() => {});
+    publicNoticeService.getSchoolProfile().then(setProfile).catch(() => {});
   }, []);
 
   const introduction = pickVerifiedText(
