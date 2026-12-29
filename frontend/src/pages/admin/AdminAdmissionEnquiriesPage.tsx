@@ -177,9 +177,9 @@ export const AdminAdmissionEnquiriesPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 w-full min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
+        <div className="min-w-0 flex-1">
           <h2 className="font-serif text-2xl font-bold text-slate-900">Admission Enquiries</h2>
           <p className="text-sm text-slate-600">
             Review parent enquiries submitted from the website, update follow-up status, and manage
@@ -190,7 +190,7 @@ export const AdminAdmissionEnquiriesPage: React.FC = () => {
           type="button"
           onClick={loadEnquiries}
           disabled={loading}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold disabled:opacity-50 shrink-0"
         >
           <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
           Refresh
@@ -212,14 +212,14 @@ export const AdminAdmissionEnquiriesPage: React.FC = () => {
       )}
 
       {/* Search & Status Filters */}
-      <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+      <div className="w-full min-w-0 bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             setPage(1);
             setSearchTerm(searchInput.trim());
           }}
-          className="flex flex-col sm:flex-row gap-2.5"
+          className="flex flex-col sm:flex-row gap-2.5 w-full min-w-0"
         >
           <div className="relative flex-1 min-w-0">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -233,13 +233,13 @@ export const AdminAdmissionEnquiriesPage: React.FC = () => {
           </div>
           <button
             type="submit"
-            className="px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold shadow-sm transition-colors shrink-0"
+            className="w-full sm:w-auto px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold shadow-sm transition-colors shrink-0"
           >
             Search
           </button>
         </form>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 w-full min-w-0">
           {FILTER_OPTIONS.map((opt) => (
             <button
               key={opt.value || 'ALL'}
@@ -280,19 +280,21 @@ export const AdminAdmissionEnquiriesPage: React.FC = () => {
             return (
               <article
                 key={enquiry.id}
-                className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4"
+                className="w-full min-w-0 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4"
               >
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                  <div className="space-y-1 min-w-0">
+                <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3 border-b border-slate-100 pb-3 min-w-0">
+                  <div className="space-y-1.5 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border ${badge.classes}`}
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border max-w-full break-words ${badge.classes}`}
                       >
                         {badge.label}
                       </span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-ivory-100 text-navy-900 border border-amber-200">
-                        <GraduationCap className="h-3.5 w-3.5 text-orange-600" />
-                        {enquiry.seeking_class} • {enquiry.academic_year}
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-ivory-100 text-navy-900 border border-amber-200 max-w-full break-words">
+                        <GraduationCap className="h-3.5 w-3.5 text-orange-600 shrink-0" />
+                        <span>
+                          {enquiry.seeking_class} • {enquiry.academic_year}
+                        </span>
                       </span>
                     </div>
                     <h3 className="font-serif text-lg font-bold text-navy-950 break-words">
@@ -300,16 +302,16 @@ export const AdminAdmissionEnquiriesPage: React.FC = () => {
                     </h3>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="w-full lg:w-auto min-w-0 max-w-full flex flex-wrap items-center lg:justify-end gap-2">
                     {enquiry.status !== 'CONTACTED' && (
                       <button
                         type="button"
                         disabled={busy}
                         onClick={() => handleStatusChange(enquiry, 'CONTACTED')}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold disabled:opacity-50"
+                        className="min-h-[34px] max-w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold text-center whitespace-normal disabled:opacity-50"
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        Mark Contacted
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                        <span>Mark Contacted</span>
                       </button>
                     )}
                     {enquiry.status !== 'FOLLOW_UP' && (
@@ -317,10 +319,10 @@ export const AdminAdmissionEnquiriesPage: React.FC = () => {
                         type="button"
                         disabled={busy}
                         onClick={() => handleStatusChange(enquiry, 'FOLLOW_UP')}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold disabled:opacity-50"
+                        className="min-h-[34px] max-w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold text-center whitespace-normal disabled:opacity-50"
                       >
-                        <Clock className="h-3.5 w-3.5" />
-                        Follow Up
+                        <Clock className="h-3.5 w-3.5 shrink-0" />
+                        <span>Follow Up</span>
                       </button>
                     )}
                     {enquiry.status !== 'CLOSED' && (
@@ -328,9 +330,9 @@ export const AdminAdmissionEnquiriesPage: React.FC = () => {
                         type="button"
                         disabled={busy}
                         onClick={() => handleStatusChange(enquiry, 'CLOSED')}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold disabled:opacity-50"
+                        className="min-h-[34px] max-w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold text-center whitespace-normal disabled:opacity-50"
                       >
-                        Close
+                        <span>Close</span>
                       </button>
                     )}
                     <button
@@ -338,7 +340,8 @@ export const AdminAdmissionEnquiriesPage: React.FC = () => {
                       disabled={busy}
                       onClick={() => openDeleteModal(enquiry)}
                       title="Delete enquiry"
-                      className="p-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+                      aria-label={`Delete enquiry for ${enquiry.student_name}`}
+                      className="min-h-[34px] min-w-[34px] inline-flex items-center justify-center p-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 disabled:opacity-50 shrink-0"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -411,14 +414,16 @@ export const AdminAdmissionEnquiriesPage: React.FC = () => {
                 </div>
 
                 {enquiry.message && (
-                  <div className="rounded-lg bg-ivory-50 border border-amber-100 p-3 text-xs sm:text-sm text-slate-700 flex items-start gap-2">
+                  <div className="rounded-lg bg-ivory-50 border border-amber-100 p-3 text-xs sm:text-sm text-slate-700 flex items-start gap-2 min-w-0">
                     <MessageSquare className="h-4 w-4 text-orange-600 shrink-0 mt-0.5" />
-                    <p className="whitespace-pre-line break-words">{enquiry.message}</p>
+                    <p className="min-w-0 flex-1 whitespace-pre-line break-words">
+                      {enquiry.message}
+                    </p>
                   </div>
                 )}
 
                 {/* Office Follow-Up Notes */}
-                <div className="flex flex-col sm:flex-row gap-2 pt-1">
+                <div className="flex flex-col sm:flex-row gap-2 pt-1 min-w-0">
                   <input
                     type="text"
                     value={draftNote}
@@ -427,13 +432,13 @@ export const AdminAdmissionEnquiriesPage: React.FC = () => {
                     }
                     maxLength={2000}
                     placeholder="Add office follow-up notes..."
-                    className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+                    className="w-full sm:flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
                   />
                   <button
                     type="button"
                     disabled={busy || !notesChanged}
                     onClick={() => handleSaveNotes(enquiry)}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed shrink-0 transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed shrink-0 transition-colors"
                   >
                     <Save className="h-3.5 w-3.5" />
                     Save Notes
