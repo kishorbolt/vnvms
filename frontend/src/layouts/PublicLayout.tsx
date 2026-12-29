@@ -310,33 +310,35 @@ export const PublicLayout: React.FC = () => {
 
         {/* Developer Credit */}
         <div className="border-t border-amber-200/70 bg-white/95">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col items-center justify-center text-center gap-1.5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex flex-col items-center justify-center text-center gap-1">
             <a
               href="https://www.piyroware.com/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Designed & Developed by PIYROWARE (opens in a new tab)"
-              className="group inline-flex flex-wrap items-center justify-center gap-2.5 px-3 py-1 rounded-xl hover:bg-ivory-100/80 transition-colors max-w-full min-w-0"
+              className="group inline-flex flex-col items-center justify-center gap-1 px-2 py-0.5 rounded-lg hover:bg-ivory-100/70 transition-colors max-w-full min-w-0"
             >
-              <span className="h-9 w-9 rounded-full overflow-hidden border border-amber-200/90 bg-white shadow-2xs p-0.5 flex items-center justify-center shrink-0">
-                <img
-                  src="/piyrowarelogo.jpeg"
-                  alt="PIYROWARE Logo"
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full rounded-full object-contain object-center"
-                />
+              <span className="text-[11px] sm:text-xs font-medium text-slate-500 leading-tight">
+                Designed &amp; Developed by
               </span>
-              <span className="text-xs sm:text-sm font-medium text-slate-700 break-words">
-                Designed &amp; Developed by{' '}
-                <span className="font-bold tracking-wide text-orange-600 group-hover:text-orange-700 group-hover:underline underline-offset-2 transition-colors">
+              <span className="inline-flex items-center justify-center gap-1.5">
+                <span className="h-6 w-6 rounded-full overflow-hidden border border-amber-200/90 bg-white shadow-2xs p-[1px] flex items-center justify-center shrink-0">
+                  <img
+                    src="/piyrowarelogo.jpeg"
+                    alt="PIYROWARE Logo"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full rounded-full object-contain object-center"
+                  />
+                </span>
+                <span className="text-xs font-bold tracking-wide text-orange-600 group-hover:text-orange-700 group-hover:underline underline-offset-2 transition-colors leading-tight">
                   PIYROWARE
                 </span>
               </span>
             </a>
 
-            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 text-xs text-slate-600 max-w-full min-w-0">
-              <Phone className="h-3.5 w-3.5 text-orange-600 shrink-0" aria-hidden="true" />
+            <div className="inline-flex flex-wrap items-center justify-center gap-1 text-[11px] sm:text-xs text-slate-600 max-w-full min-w-0 leading-tight">
+              <Phone className="h-3 w-3 text-orange-600 shrink-0" aria-hidden="true" />
               <span>Contact Developer Team:</span>
               <a
                 href="tel:9488793023"
