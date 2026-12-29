@@ -1,5 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ExternalLink, FileText, Image as ImageIcon, RefreshCw, Trash2, Upload } from 'lucide-react';
+import { DeleteConfirmModal } from '../../components/admin/DeleteConfirmModal';
+import { SuccessToast } from '../../components/admin/SuccessToast';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { PaginationControls } from '../../components/common/PaginationControls';
 import { mediaService } from '../../services/mediaService';
@@ -22,6 +24,11 @@ export const AdminMediaPage: React.FC = () => {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
+  const [deleteTarget, setDeleteTarget] = useState<MediaAsset | null>(null);
+  const [isDeleting, setIsDeleting] = useState<boolean>(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const deleteInFlightRef = useRef<boolean>(false);
 
   const loadMedia = useCallback(async () => {
     setLoading(true);
@@ -61,14 +68,34 @@ export const AdminMediaPage: React.FC = () => {
     }
   };
 
-  const handleDelete = async (media: MediaAsset) => {
-    if (!window.confirm(`Delete "${media.original_filename}"?`)) return;
+  const openDeleteModal = (media: MediaAsset) => {
+    if (deleteInFlightRef.current) return;
+    setDeleteError(null);
+    setDeleteTarget(media);
+  };
+
+  const closeDeleteModal = () => {
+    if (deleteInFlightRef.current || isDeleting) return;
+    setDeleteTarget(null);
+    setDeleteError(null);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget || deleteInFlightRef.current) return;
+    deleteInFlightRef.current = true;
+    setIsDeleting(true);
+    setDeleteError(null);
     setError(null);
     try {
-      await mediaService.deleteMedia(media.id);
+      await mediaService.deleteMedia(deleteTarget.id);
+      setDeleteTarget(null);
+      setToastMessage('Media file deleted permanently.');
       await loadMedia();
     } catch (err) {
-      setError(extractErrorMessage(err, 'Unable to delete media file.'));
+      setDeleteError(extractErrorMessage(err, 'Unable to delete media file.'));
+    } finally {
+      deleteInFlightRef.current = false;
+      setIsDeleting(false);
     }
   };
 
@@ -195,7 +222,7 @@ export const AdminMediaPage: React.FC = () => {
                       </a>
                       <button
                         type="button"
-                        onClick={() => handleDelete(media)}
+                        onClick={() => openDeleteModal(media)}
                         className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"
                         title="Delete media"
                       >
@@ -210,6 +237,20 @@ export const AdminMediaPage: React.FC = () => {
           <PaginationControls meta={meta} onPageChange={setPage} />
         </>
       )}
+
+      <DeleteConfirmModal
+        isOpen={deleteTarget !== null}
+        heading="Delete Media File?"
+        itemTitle={deleteTarget?.original_filename || ''}
+        description="Are you sure you want to permanently delete this item?"
+        warningText="This action cannot be undone."
+        isDeleting={isDeleting}
+        error={deleteError}
+        onCancel={closeDeleteModal}
+        onConfirm={handleConfirmDelete}
+      />
+
+      <SuccessToast message={toastMessage} onDismiss={() => setToastMessage(null)} />
     </div>
   );
 };

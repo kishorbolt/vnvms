@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Archive,
@@ -14,6 +14,8 @@ import {
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { PaginationControls } from '../../components/common/PaginationControls';
 import { StatusBadge } from '../../components/common/StatusBadge';
+import { DeleteConfirmModal } from '../../components/admin/DeleteConfirmModal';
+import { SuccessToast } from '../../components/admin/SuccessToast';
 import { NoticeDetailModal } from '../../components/public/NoticeDetailModal';
 import { adminNoticeService } from '../../services/adminNoticeService';
 import { NoticeAdmin, NoticeCategory, NoticeStatus, PaginationMeta } from '../../types/api';
@@ -42,6 +44,11 @@ export const AdminNoticesPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [previewNotice, setPreviewNotice] = useState<NoticeAdmin | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<NoticeAdmin | null>(null);
+  const [isDeleting, setIsDeleting] = useState<boolean>(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const deleteInFlightRef = useRef<boolean>(false);
 
   useEffect(() => {
     adminNoticeService.getAdminCategories().then(setCategories).catch(() => {});
@@ -101,18 +108,36 @@ export const AdminNoticesPage: React.FC = () => {
     }
   };
 
-  const handleDelete = async (notice: NoticeAdmin) => {
-    if (!window.confirm(`Permanently delete "${notice.title}"?`)) return;
-    setActionId(notice.id);
+  const openDeleteModal = (notice: NoticeAdmin) => {
+    if (deleteInFlightRef.current) return;
+    setDeleteError(null);
+    setDeleteTarget(notice);
+  };
+
+  const closeDeleteModal = () => {
+    if (deleteInFlightRef.current || isDeleting) return;
+    setDeleteTarget(null);
+    setDeleteError(null);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget || deleteInFlightRef.current) return;
+    deleteInFlightRef.current = true;
+    setIsDeleting(true);
+    setActionId(deleteTarget.id);
+    setDeleteError(null);
     setError(null);
     setFeedback(null);
     try {
-      await adminNoticeService.deleteNotice(notice.id);
-      setFeedback('Notice deleted permanently.');
+      await adminNoticeService.deleteNotice(deleteTarget.id);
+      setDeleteTarget(null);
+      setToastMessage('Notice deleted permanently.');
       await loadNotices();
     } catch (err) {
-      setError(extractErrorMessage(err, 'Unable to delete notice.'));
+      setDeleteError(extractErrorMessage(err, 'Unable to delete notice.'));
     } finally {
+      deleteInFlightRef.current = false;
+      setIsDeleting(false);
       setActionId(null);
     }
   };
@@ -310,7 +335,7 @@ export const AdminNoticesPage: React.FC = () => {
                           <button
                             type="button"
                             disabled={busy}
-                            onClick={() => handleDelete(notice)}
+                            onClick={() => openDeleteModal(notice)}
                             title="Delete Notice"
                             className="p-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 disabled:opacity-50"
                           >
@@ -331,6 +356,20 @@ export const AdminNoticesPage: React.FC = () => {
       </div>
 
       <NoticeDetailModal notice={previewNotice} onClose={() => setPreviewNotice(null)} />
+
+      <DeleteConfirmModal
+        isOpen={deleteTarget !== null}
+        heading="Delete Notice?"
+        itemTitle={deleteTarget?.title || ''}
+        description="Are you sure you want to permanently delete this item?"
+        warningText="This action cannot be undone."
+        isDeleting={isDeleting}
+        error={deleteError}
+        onCancel={closeDeleteModal}
+        onConfirm={handleConfirmDelete}
+      />
+
+      <SuccessToast message={toastMessage} onDismiss={() => setToastMessage(null)} />
     </div>
   );
 };
